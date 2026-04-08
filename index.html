@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Account Setup</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="card">
+        <form class="form" id="form" novalidate data-js-form>
+            <h1>Создание аккаунта</h1>
+            <p class="subtitle">Заполните данные ниже</p>
+
+            <div class="row">
+                <div class="form-group" data-js-form-group>
+                    <label for="firstName">Имя</label>
+                    <input 
+                        type="text"
+                        id="firstName" 
+                        required
+                        minlength="3"
+                        maxlength="15"
+                        aria-errormessage="firstName-errors"
+                        >
+                    <small class="form_item__error" data-js-form-item-errors id="firstName-errors"></small>
+                </div>
+
+                <div class="form-group" data-js-form-group>
+                    <label for="lastName">Фамилия</label>
+                    <input type="text" id="lastName">
+                </div>
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label for="username">Никнейм</label>
+                <input 
+                    type="text"
+                    id="username">
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label for="email">Email</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    required 
+                    aria-errormessage="email-errors"
+                    pattern="^[^\s@]+@[^\s@]+\.[^\s@]+$"
+                    title="Email должен быть в формате name@example.com"
+                    >
+                <small class="form_item__error" data-js-form-item-errors id="email-errors"></small>
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label for="age">Возраст</label>
+                <input type="number" id="age" required aria-errormessage="age-errors">
+                <small class="form_item__error" data-js-form-item-errors id="age-errors"></small>
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label for="password">Пароль</label>
+                <input 
+                    type="password"
+                    id="password"
+                    required
+                    minlength="8"
+                    maxlength="16"
+                    pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,16}$"
+                    title="Пароль должен быть длиной от 8 до 16 символов, включать как минимум одну цифру, одну букву в нижнем и одну в верхнем регистре"
+                    aria-errormessage="password-errors"
+                    data-js-password
+                    >
+                <small class="form_item__error" data-js-form-item-errors id="password-errors"></small>
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label for="repeat-password">Подтверждение пароля</label>
+                <input 
+                    type="password"
+                    id="repeat-password"
+                    required
+                    minlength="8"
+                    maxlength="16"
+                    aria-errormessage="repeat-password-errors"
+                    data-js-repeat-password
+                    >
+                <small class="form_item__error" data-js-form-item-errors id="repeat-password-errors"></small>
+            </div>
+
+            <div class="form-group" data-js-form-group>
+                <label>Пол</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" required> Мужской</label>
+                    <label><input type="radio" name="gender" value="female" required> Женский</label>
+                </div>
+                <small class="form_item__error" data-js-form-item-errors></small>
+            </div>
+
+            <div class="form-group checkbox" data-js-form-group>
+                <label>
+                    <input type="checkbox" id="terms" required aria-errormessage="terms-error">
+                    Я принимаю условия использования
+                </label>
+                <small class="form_item__error" data-js-form-item-errors id="terms-error"></small>
+            </div>
+
+            <button type="submit">Создать аккаунт</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
